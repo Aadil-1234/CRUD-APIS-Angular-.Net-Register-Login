@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +8,9 @@ import { Router } from '@angular/router';
 export class AppComponent {
   title = 'LibraryUI';
 
-  constructor(public router: Router) {}
+  constructor(public authService: AuthService) {}
+
+  onLogout() {
+    this.authService.logout();
+  }
 }

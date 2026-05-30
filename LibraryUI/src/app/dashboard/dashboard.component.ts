@@ -148,14 +148,29 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   updateUrl(): void {
+    const newParams = {
+      search: this.searchTerm || null,
+      sortBy: this.sortBy || null,
+      page: this.currentPage,
+      pageSize: this.pageSize
+    };
+
+    const current = this.route.snapshot.queryParams;
+    const currentPage = +(current['page'] || 1);
+    const currentPageSize = +(current['pageSize'] || 10);
+    const currentSearch = current['search'] || null;
+    const currentSort = current['sortBy'] || null;
+
+    const same = currentPage === newParams.page
+      && currentPageSize === newParams.pageSize
+      && currentSearch === newParams.search
+      && currentSort === newParams.sortBy;
+
+    if (same) return;
+
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: {
-        search: this.searchTerm || null,
-        sortBy: this.sortBy || null,
-        page: this.currentPage,
-        pageSize: this.pageSize
-      },
+      queryParams: newParams,
       queryParamsHandling: 'merge'
     });
   }

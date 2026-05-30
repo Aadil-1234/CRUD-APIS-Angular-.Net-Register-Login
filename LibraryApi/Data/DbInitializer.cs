@@ -1,13 +1,26 @@
 using LibraryApi.Data;
 using LibraryApi.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace LibraryApi.Data;
 
 public static class DbInitializer
 {
-    public static void Seed(AppDbContext context)
+    public static void Seed(AppDbContext context, IPasswordHasher<User> passwordHasher)
     {
+        if (!context.Users.Any(u => u.Role == "Admin"))
+        {
+            var adminUser = new User
+            {
+                Username = "admin",
+                Email = "admin123@gmail.com",
+                Role = "Admin"
+            };
+            adminUser.PasswordHash = passwordHasher.HashPassword(adminUser, "admin123");
+            context.Users.Add(adminUser);
+        }
+
         if (!context.Books.Any())
         {
             var dummyBooks = Enumerable.Range(1, 100).Select(i => new Book 

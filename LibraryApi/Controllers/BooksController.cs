@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LibraryApi.Data;   // Connects to your Data folder
 using LibraryApi.Models; // Connects to your Book model
+using Microsoft.AspNetCore.Authorization;
 
 namespace LibraryApi.Controllers; // Home address for this controller
 
+[Authorize(Roles = "Admin")]
 [ApiController]
 [Route("api/[controller]")]
 public class BooksController : ControllerBase 

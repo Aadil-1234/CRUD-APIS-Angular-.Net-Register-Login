@@ -124,3 +124,14 @@ F:\Angular17 practice\first-project\LibraryApi\obj\Debug\net10.0\LibraryApi.pdb
 F:\Angular17 practice\first-project\LibraryApi\obj\Debug\net10.0\LibraryApi.genruntimeconfig.cache
 F:\Angular17 practice\first-project\LibraryApi\obj\Debug\net10.0\ref\LibraryApi.dll
 F:\Angular17 practice\first-project\LibraryApi\obj\Debug\net10.0\LibraryApi.sourcelink.json
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\package-lock.json
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\package.json
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+F:\Angular17 practice\first-project\LibraryApi\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll

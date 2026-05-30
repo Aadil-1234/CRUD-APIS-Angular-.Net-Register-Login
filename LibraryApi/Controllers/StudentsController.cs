@@ -2,9 +2,11 @@ using LibraryApi.DTOs;
 using LibraryApi.Interfaces;
 using LibraryApi.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LibraryApi.Controllers;
 
+[Authorize(Roles = "Admin")]
 [ApiController]
 [Route("api/[controller]")]
 public class StudentsController : ControllerBase

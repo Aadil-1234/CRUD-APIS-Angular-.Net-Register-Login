@@ -1,5 +1,9 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using LibraryApi.Data; // Ensure this matches your folder structure
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using LibraryApi.Data;
 using LibraryApi.Models;
 using LibraryApi.Interfaces;
 using LibraryApi.Repositories;
@@ -14,8 +18,32 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IClientRepository, ClientRepository>();
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
-// 2. Enable CORS for Angular - Remove all restrictions
+// 2. Enable JWT authentication and authorization
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "SuperSecretSecurityFallbackSigningKeyTokenString123!";
+var keyBytes = Encoding.ASCII.GetBytes(jwtKey);
+
+builder.Services.AddAuthentication(options => {
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options => {
+    options.RequireHttpsMetadata = false;
+    options.SaveToken = true;
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(keyBytes),
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ClockSkew = TimeSpan.Zero
+    };
+});
+
+builder.Services.AddAuthorization();
+
+// 3. Enable CORS for Angular - Remove all restrictions
 builder.Services.AddCors(options => {
     options.AddPolicy("AllowAngular", policy => 
         policy.AllowAnyOrigin()
@@ -23,10 +51,10 @@ builder.Services.AddCors(options => {
               .AllowAnyHeader());
 });
 
-// 3. Add Controller services
+// 4. Add Controller services
 builder.Services.AddControllers();
 
-// 4. Add OpenAPI/Swagger (Replaces the default .AddOpenApi)
+// 5. Add OpenAPI/Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -41,11 +69,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseRouting();
 
-// 5. Use CORS policy after routing but before authorization
+// 5. Use CORS policy after routing
 app.UseCors("AllowAngular");
 
-// app.UseHttpsRedirection(); // Removed for all restrictions
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 // 6. Map your Controller routes
@@ -55,7 +82,8 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    DbInitializer.Seed(context);
+    var passwordHasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
+    DbInitializer.Seed(context, passwordHasher);
 }
 
 app.Run();
